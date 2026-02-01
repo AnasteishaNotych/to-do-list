@@ -1,3 +1,8 @@
+import { refs } from './js/refs';
+import { handleForm } from './js/tasks';
+
+refs.form.addEventListener('submit', handleForm);
+
 /*
   Створи список справ.
   На сторінці є два інпути які має вводиться назва і текст задачі.

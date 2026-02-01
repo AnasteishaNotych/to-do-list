@@ -1,5 +1,6 @@
 import { refs } from './js/refs';
 import { handleForm } from './js/tasks';
+import { renderTasks } from './js/render-tasks';
 
 refs.form.addEventListener('submit', handleForm);
 

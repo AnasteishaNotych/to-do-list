@@ -1,5 +1,8 @@
 import iziToast from 'izitoast';
 import 'izitoast/dist/css/iziToast.min.css';
+import { renderTasks } from './render-tasks';
+import { saveLocalStorage, TASKS_LS_KEY } from './local-storage-api';
+const tasksArray = [];
 export function handleForm(event) {
   event.preventDefault();
   const title = event.target.elements.taskName.value.trim();
@@ -14,6 +17,12 @@ export function handleForm(event) {
     taskName: title,
     taskDescription: descr,
   };
-  console.log(taskData);
+  addTask(taskData);
   event.target.reset();
+}
+
+function addTask(taskData) {
+  tasksArray.push(taskData);
+  renderTasks(tasksArray);
+  const localStorageData = saveLocalStorage(TASKS_LS_KEY, tasksArray);
 }

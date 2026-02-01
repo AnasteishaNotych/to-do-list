@@ -1,9 +1,13 @@
 import { refs } from './js/refs';
-import { handleForm } from './js/tasks';
+import { handleForm, initTasks, onDeleteBtnClick } from './js/tasks';
 import { renderTasks } from './js/render-tasks';
+import { initTheme, toggleTheme } from './js/theme-switcher';
 
+initTheme();
+initTasks();
 refs.form.addEventListener('submit', handleForm);
-
+refs.tasksList.addEventListener('click', onDeleteBtnClick);
+refs.themeBtn.addEventListener('click', toggleTheme);
 /*
   Створи список справ.
   На сторінці є два інпути які має вводиться назва і текст задачі.

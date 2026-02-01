@@ -1,4 +1,7 @@
+export const TASKS_LS_KEY = 'tasks';
 export function saveLocalStorage(key, value) {
   localStorage.setItem(key, JSON.stringify(value));
 }
-export const TASKS_LS_KEY = 'tasks';
+export function getLocalStorage(key) {
+  return JSON.parse(localStorage.getItem(key)) ?? null;
+}
